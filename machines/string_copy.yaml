@@ -1,0 +1,54 @@
+{
+  "name": "string_copy",
+  "description": "a/b alfabesindeki girdiyi # sonrasına kopyalar. Örnek: abba -> abba#abba.",
+  "states": [
+    "q_seek_end", "q_left", "q_find", "q_to_hash_a", "q_to_hash_b",
+    "q_to_end_a", "q_to_end_b", "q_restore", "q_accept"
+  ],
+  "input_alphabet": ["a", "b"],
+  "tape_alphabet": ["a", "b", "A", "C", "#", "B"],
+  "blank": "B",
+  "start_state": "q_seek_end",
+  "accept_states": ["q_accept"],
+  "reject_states": [],
+  "transitions": [
+    {"state": "q_seek_end", "read": "a", "next": "q_seek_end", "write": "a", "move": "R"},
+    {"state": "q_seek_end", "read": "b", "next": "q_seek_end", "write": "b", "move": "R"},
+    {"state": "q_seek_end", "read": "B", "next": "q_left", "write": "#", "move": "L"},
+
+    {"state": "q_left", "read": "a", "next": "q_left", "write": "a", "move": "L"},
+    {"state": "q_left", "read": "b", "next": "q_left", "write": "b", "move": "L"},
+    {"state": "q_left", "read": "A", "next": "q_left", "write": "A", "move": "L"},
+    {"state": "q_left", "read": "C", "next": "q_left", "write": "C", "move": "L"},
+    {"state": "q_left", "read": "#", "next": "q_left", "write": "#", "move": "L"},
+    {"state": "q_left", "read": "B", "next": "q_find", "write": "B", "move": "R"},
+
+    {"state": "q_find", "read": "A", "next": "q_find", "write": "A", "move": "R"},
+    {"state": "q_find", "read": "C", "next": "q_find", "write": "C", "move": "R"},
+    {"state": "q_find", "read": "a", "next": "q_to_hash_a", "write": "A", "move": "R"},
+    {"state": "q_find", "read": "b", "next": "q_to_hash_b", "write": "C", "move": "R"},
+    {"state": "q_find", "read": "#", "next": "q_restore", "write": "#", "move": "L"},
+
+    {"state": "q_to_hash_a", "read": "a", "next": "q_to_hash_a", "write": "a", "move": "R"},
+    {"state": "q_to_hash_a", "read": "b", "next": "q_to_hash_a", "write": "b", "move": "R"},
+    {"state": "q_to_hash_a", "read": "A", "next": "q_to_hash_a", "write": "A", "move": "R"},
+    {"state": "q_to_hash_a", "read": "C", "next": "q_to_hash_a", "write": "C", "move": "R"},
+    {"state": "q_to_hash_a", "read": "#", "next": "q_to_end_a", "write": "#", "move": "R"},
+    {"state": "q_to_end_a", "read": "a", "next": "q_to_end_a", "write": "a", "move": "R"},
+    {"state": "q_to_end_a", "read": "b", "next": "q_to_end_a", "write": "b", "move": "R"},
+    {"state": "q_to_end_a", "read": "B", "next": "q_left", "write": "a", "move": "L"},
+
+    {"state": "q_to_hash_b", "read": "a", "next": "q_to_hash_b", "write": "a", "move": "R"},
+    {"state": "q_to_hash_b", "read": "b", "next": "q_to_hash_b", "write": "b", "move": "R"},
+    {"state": "q_to_hash_b", "read": "A", "next": "q_to_hash_b", "write": "A", "move": "R"},
+    {"state": "q_to_hash_b", "read": "C", "next": "q_to_hash_b", "write": "C", "move": "R"},
+    {"state": "q_to_hash_b", "read": "#", "next": "q_to_end_b", "write": "#", "move": "R"},
+    {"state": "q_to_end_b", "read": "a", "next": "q_to_end_b", "write": "a", "move": "R"},
+    {"state": "q_to_end_b", "read": "b", "next": "q_to_end_b", "write": "b", "move": "R"},
+    {"state": "q_to_end_b", "read": "B", "next": "q_left", "write": "b", "move": "L"},
+
+    {"state": "q_restore", "read": "A", "next": "q_restore", "write": "a", "move": "L"},
+    {"state": "q_restore", "read": "C", "next": "q_restore", "write": "b", "move": "L"},
+    {"state": "q_restore", "read": "B", "next": "q_accept", "write": "B", "move": "S"}
+  ]
+}

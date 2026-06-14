@@ -1,0 +1,53 @@
+{
+  "name": "unary_to_binary",
+  "description": "Unary gösterimi ikili gösterime çevirir. Örnek: 111 -> 11.",
+  "states": [
+    "q_start", "q_init_scan", "q_init_zero", "q_left",
+    "q_find", "q_to_hash", "q_counter_end", "q_inc",
+    "q_overflow_set", "q_overflow_end", "q_cleanup_left", "q_accept"
+  ],
+  "input_alphabet": ["1"],
+  "tape_alphabet": ["0", "1", "B", "X", "#"],
+  "blank": "B",
+  "start_state": "q_start",
+  "accept_states": ["q_accept"],
+  "reject_states": [],
+  "transitions": [
+    {"state": "q_start", "read": "B", "next": "q_accept", "write": "0", "move": "S"},
+    {"state": "q_start", "read": "1", "next": "q_init_scan", "write": "1", "move": "R"},
+
+    {"state": "q_init_scan", "read": "1", "next": "q_init_scan", "write": "1", "move": "R"},
+    {"state": "q_init_scan", "read": "B", "next": "q_init_zero", "write": "#", "move": "R"},
+    {"state": "q_init_zero", "read": "B", "next": "q_left", "write": "0", "move": "L"},
+
+    {"state": "q_left", "read": "0", "next": "q_left", "write": "0", "move": "L"},
+    {"state": "q_left", "read": "1", "next": "q_left", "write": "1", "move": "L"},
+    {"state": "q_left", "read": "X", "next": "q_left", "write": "X", "move": "L"},
+    {"state": "q_left", "read": "#", "next": "q_left", "write": "#", "move": "L"},
+    {"state": "q_left", "read": "B", "next": "q_find", "write": "B", "move": "R"},
+
+    {"state": "q_find", "read": "X", "next": "q_find", "write": "X", "move": "R"},
+    {"state": "q_find", "read": "1", "next": "q_to_hash", "write": "X", "move": "R"},
+    {"state": "q_find", "read": "#", "next": "q_cleanup_left", "write": "B", "move": "L"},
+
+    {"state": "q_to_hash", "read": "1", "next": "q_to_hash", "write": "1", "move": "R"},
+    {"state": "q_to_hash", "read": "X", "next": "q_to_hash", "write": "X", "move": "R"},
+    {"state": "q_to_hash", "read": "#", "next": "q_counter_end", "write": "#", "move": "R"},
+
+    {"state": "q_counter_end", "read": "0", "next": "q_counter_end", "write": "0", "move": "R"},
+    {"state": "q_counter_end", "read": "1", "next": "q_counter_end", "write": "1", "move": "R"},
+    {"state": "q_counter_end", "read": "B", "next": "q_inc", "write": "B", "move": "L"},
+
+    {"state": "q_inc", "read": "0", "next": "q_left", "write": "1", "move": "L"},
+    {"state": "q_inc", "read": "1", "next": "q_inc", "write": "0", "move": "L"},
+    {"state": "q_inc", "read": "#", "next": "q_overflow_set", "write": "#", "move": "R"},
+
+    {"state": "q_overflow_set", "read": "0", "next": "q_overflow_end", "write": "1", "move": "R"},
+    {"state": "q_overflow_end", "read": "0", "next": "q_overflow_end", "write": "0", "move": "R"},
+    {"state": "q_overflow_end", "read": "1", "next": "q_overflow_end", "write": "1", "move": "R"},
+    {"state": "q_overflow_end", "read": "B", "next": "q_left", "write": "0", "move": "L"},
+
+    {"state": "q_cleanup_left", "read": "X", "next": "q_cleanup_left", "write": "B", "move": "L"},
+    {"state": "q_cleanup_left", "read": "B", "next": "q_accept", "write": "B", "move": "S"}
+  ]
+}
